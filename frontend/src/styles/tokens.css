@@ -1,0 +1,188 @@
+:root {
+  /* Typography */
+  --f-display: 'Geist', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Editorial Dark Tokens (Landing Narrative) */
+  --bg-obsidian: #090a0d;
+  --bg-obsidian-elevated: #111318;
+  --bg-obsidian-soft: #171a21;
+  --ink-light: #f3f0ea;
+  --ink-light-2: rgba(243, 240, 234, 0.66);
+  --ink-light-3: rgba(243, 240, 234, 0.36);
+  --line-dark: rgba(243, 240, 234, 0.14);
+
+  /* Editorial Paper Tokens (Product Workspace & Preview) */
+  --bg-paper: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #eeebe4;
+  --ink-dark: #141312;
+  --ink-dark-2: rgba(20, 19, 18, 0.64);
+  --ink-dark-3: rgba(20, 19, 18, 0.38);
+  --line-light: rgba(20, 19, 18, 0.11);
+
+  /* Fintech Semantic Accents */
+  --accent-emerald: #10b981;
+  --accent-emerald-deep: #059669;
+  --accent-coral: #e05a47;
+  --accent-amber: #d97706;
+
+  /* Layout & Motion (Inspired by editorial cadence of ysuriadesign.co) */
+  --gutter: clamp(18px, 3.2vw, 48px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* Base Editorial Primitives */
+.font-display {
+  font-family: var(--f-display);
+}
+
+.font-mono-label {
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
+}
+
+.font-editorial-italic {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chapter Rule Animation */
+.ch-rule {
+  position: relative;
+  width: 56px;
+  height: 1px;
+  background: var(--line-dark);
+  overflow: hidden;
+}
+
+.ch-rule-light {
+  background: var(--line-light);
+}
+
+.ch-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-emerald);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 700ms var(--ease) 100ms;
+}
+
+.reveal-on .ch-rule::after {
+  transform: scaleX(1);
+}
+
+/* Staggered Word & Line Reveals */
+.reveal-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.32em);
+  transition:
+    transform 800ms var(--ease),
+    opacity 650ms var(--ease),
+    filter 800ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 42ms);
+}
+
+.reveal-on .reveal-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.reveal-line {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(14px);
+  transition:
+    opacity 850ms var(--ease) var(--delay, 180ms),
+    filter 850ms var(--ease) var(--delay, 180ms),
+    transform 850ms var(--ease) var(--delay, 180ms);
+}
+
+.reveal-on .reveal-line {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* Scroll Cue Hairline Pulse */
+.scroll-cue-track {
+  width: 1px;
+  height: 38px;
+  background: var(--line-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-cue-track::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 1px;
+  height: 14px;
+  background: var(--accent-emerald);
+  animation: splitSmartCue 1.8s var(--ease) infinite;
+}
+
+@keyframes splitSmartCue {
+  0% {
+    top: -14px;
+  }
+  100% {
+    top: 38px;
+  }
+}
+
+/* Chapter Rail Tick Hover/Active */
+.rail-tick::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 7px;
+  height: 1px;
+  background: var(--ink-light-3);
+  transition: width 400ms var(--ease), background 400ms var(--ease), right 400ms var(--ease);
+}
+
+.rail-tick[data-active='true']::before {
+  width: 13px;
+  right: 4px;
+  background: var(--accent-emerald);
+}
+
+.rail-tick-label {
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+}
+
+.rail-tick:hover .rail-tick-label,
+.rail-tick[data-active='true'] .rail-tick-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word,
+  .reveal-line,
+  .ch-rule::after,
+  .scroll-cue-track::after {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
